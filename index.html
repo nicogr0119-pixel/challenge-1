@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Feedback Form</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background layer to demonstrate stopPropagation() -->
+  <div id="page-background">
+    <!-- App container -->
+    <main id="app" aria-labelledby="page-title">
+      <h1 id="page-title">User Feedback</h1>
+
+      <!-- Accessible live regions for dynamic messages -->
+      <div class="sr-only" aria-live="polite" id="live-region"></div>
+      <div class="sr-only" aria-live="assertive" id="error-region"></div>
+
+      <!-- Form card -->
+      <section class="card">
+        <h2>Tell us what you think</h2>
+
+        <form id="feedback-form" novalidate>
+          <!-- NAME -->
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Jane Doe"
+                 data-tip="Enter your full name."
+                 maxlength="60" required />
+          <div class="row-hint">
+            <small id="name-count" class="count">0/60</small>
+            <small id="name-error" class="error-msg" role="alert" aria-live="assertive"></small>
+          </div>
+
+          <!-- EMAIL -->
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="jane@example.com"
+                 data-tip="We’ll use this only to follow up."
+                 maxlength="120" required />
+          <div class="row-hint">
+            <small id="email-count" class="count">0/120</small>
+            <small id="email-error" class="error-msg" role="alert" aria-live="assertive"></small>
+          </div>
+
+          <!-- COMMENTS -->
+          <label for="comments">Comments</label>
+          <textarea id="comments" name="comments" rows="5" placeholder="Share your feedback..."
+                    data-tip="Be as specific as you’d like."
+                    maxlength="500" required></textarea>
+          <div class="row-hint">
+            <small id="comments-count" class="count">0/500</small>
+            <small id="comments-error" class="error-msg" role="alert" aria-live="assertive"></small>
+          </div>
+
+          <button id="submit-btn" type="submit">Submit Feedback</button>
+        </form>
+
+        <!-- Tooltip element (shown/hidden on mouseover/mouseout) -->
+        <div id="tooltip" role="tooltip" hidden></div>
+      </section>
+
+      <!-- Feedback display area -->
+      <section class="card">
+        <h2>Recent Feedback</h2>
+        <div id="feedback-display" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="cp_1.js"></script>
+</body>
+</html>

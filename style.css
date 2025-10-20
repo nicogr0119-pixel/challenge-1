@@ -1,0 +1,122 @@
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+  line-height: 1.45;
+}
+
+#page-background {
+  min-height: 100dvh;
+  padding: 40px 16px;
+}
+
+#app {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 1.8rem;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  margin: 16px 0;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+}
+
+label {
+  display: block;
+  margin: 14px 0 6px;
+  font-weight: 600;
+}
+
+input, textarea, button {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #0b1220;
+  color: var(--text);
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(96,165,250,.25);
+}
+
+.row-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 0 10px;
+  min-height: 1.25rem;
+}
+
+.count {
+  color: var(--muted);
+}
+
+.error-msg {
+  color: var(--error);
+  font-weight: 600;
+}
+
+button {
+  margin-top: 6px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-strong));
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover { filter: brightness(1.05); }
+button:active { transform: translateY(1px); }
+
+#tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: #111827;
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: .9rem;
+  color: var(--text);
+  box-shadow: 0 10px 24px rgba(0,0,0,.35);
+  z-index: 1000;
+}
+
+.feedback-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 12px 0;
+  background: #0b1220;
+}
+.feedback-card h3 {
+  margin: 0 0 6px 0;
+  font-size: 1rem;
+}
+.feedback-card .meta {
+  color: var(--muted);
+  font-size: .9rem;
+  margin-bottom: 6px;
+}
+
+.sr-only {
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+}
